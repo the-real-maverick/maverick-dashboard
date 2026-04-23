@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Maverick · Wrought</title>
+<style>
+  :root {
+    --bg: #0c0a08;
+    --bg-2: #13100c;
+    --bg-3: #1a1612;
+    --ink: #ddd3c2;
+    --ink-dim: #786e5e;
+    --ink-faint: #3a3229;
+    --brass: #c89769;
+    --brass-dim: #8a6838;
+    --line: #231d17;
+    --serif: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", Palatino, Georgia, serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga", "kern";
+  }
+  body {
+    display: flex; flex-direction: column;
+    padding: clamp(28px, 4vw, 64px) clamp(24px, 5vw, 96px);
+    gap: clamp(28px, 4vh, 44px);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* --- header --- */
+  header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 18px; }
+  .wordmark {
+    font-size: clamp(30px, 3.2vw, 46px);
+    letter-spacing: -0.015em; font-weight: 400;
+    color: var(--ink);
+  }
+  .wordmark em { font-style: italic; color: var(--brass); }
+  .sub {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .stamp {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    color: var(--brass-dim);
+  }
+  .stamp span { color: var(--ink-faint); }
+
+  /* --- sections --- */
+  main { display: grid; gap: clamp(22px, 3vh, 36px); }
+  section h2 {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--ink-dim);
+    font-weight: 400;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 14px;
+  }
+  section h2::before {
+    content: "";
+    width: 4px; height: 4px;
+    background: var(--brass); border-radius: 50%;
+    display: inline-block;
+  }
+  section h2::after {
+    content: "";
+    flex: 1; border-top: 1px solid var(--line);
+  }
+
+  /* --- grid + tiles --- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .tile {
+    background: var(--bg);
+    padding: 22px 24px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    position: relative;
+    transition: background 0.18s ease;
+    min-height: 132px;
+  }
+  .tile:not(.dim):hover { background: var(--bg-2); }
+  .tile.dim { cursor: default; }
+  .label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .status { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; }
+  .status.live { color: var(--brass); }
+  .status.ext  { color: var(--brass-dim); }
+  .status.dev  { color: var(--ink-faint); }
+  .tile h3 {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 400;
+    letter-spacing: -0.012em; color: var(--ink);
+    margin-top: 2px;
+  }
+  .tile .host {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--ink-dim);
+    letter-spacing: 0.02em;
+    margin-top: auto;
+  }
+  .tile .arrow {
+    position: absolute; right: 22px; bottom: 20px;
+    font-family: var(--mono); font-size: 14px;
+    color: var(--brass-dim);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  .tile:not(.dim):hover .arrow { transform: translateX(3px); color: var(--brass); }
+  .tile.dim .arrow { display: none; }
+  .tile.dim h3 { color: var(--ink-dim); }
+
+  /* --- footer --- */
+  footer {
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  footer .clock { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+  footer a { color: var(--ink-dim); }
+  footer a:hover { color: var(--brass); }
+
+  @media (max-width: 520px) {
+    .brand { flex-direction: column; gap: 4px; }
+    .sub { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="wordmark"><em>Maverick</em></div>
+      <div class="sub">command · wrought</div>
+    </div>
+    <div class="stamp" id="stamp">№ 0001 <span>·</span> ⌬</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Infrastructure</h2>
+      <div class="grid">
+        <a class="tile" href="https://coolify.wrought.dev" target="_blank" rel="noopener">
+          <div class="label"><span>admin</span><span class="status live">● live</span></div>
+          <h3>Coolify</h3>
+          <div class="host">coolify.wrought.dev</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="tile" href="https://test.wrought.dev" target="_blank" rel="noopener">
+          <div class="label"><span>sandbox</span><span class="status live">● live</span></div>
+          <h3>Laravel Test</h3>
+          <div class="host">test.wrought.dev</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="tile" href="https://github.com/the-real-maverick" target="_blank" rel="noopener">
+          <div class="label"><span>source</span><span class="status ext">◆ ext</span></div>
+          <h3>GitHub</h3>
+          <div class="host">the-real-maverick</div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Work</h2>
+      <div class="grid">
+        <a class="tile" href="https://airtable.com" target="_blank" rel="noopener">
+          <div class="label"><span>round 1</span><span class="status ext">◆ ext</span></div>
+          <h3>Deal Pipeline</h3>
+          <div class="host">airtable · 7 tables</div>
+          <div class="arrow">→</div>
+        </a>
+        <div class="tile dim">
+          <div class="label"><span>round 1</span><span class="status dev">◐ dev</span></div>
+          <h3>Site Analyzer</h3>
+          <div class="host">next.js · 10-cat scoring</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="tile dim">
+          <div class="label"><span>leasing</span><span class="status dev">◐ dev</span></div>
+          <h3>Maverick Analytics</h3>
+          <div class="host">react · tenant-advocate</div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Intelligence</h2>
+      <div class="grid">
+        <a class="tile" href="https://claude.ai" target="_blank" rel="noopener">
+          <div class="label"><span>ai</span><span class="status ext">◆ ext</span></div>
+          <h3>Claude</h3>
+          <div class="host">opus 4.7</div>
+          <div class="arrow">→</div>
+        </a>
+        <div class="tile dim">
+          <div class="label"><span>assistant</span><span class="status dev">◐ dev</span></div>
+          <h3>J.A.R.V.I.S.</h3>
+          <div class="host">react · multi-agent</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="tile dim">
+          <div class="label"><span>orchestrator</span><span class="status dev">◐ dev</span></div>
+          <h3>NEXUS</h3>
+          <div class="host">next.js 15 · typescript</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="tile dim">
+          <div class="label"><span>finance</span><span class="status dev">◐ dev</span></div>
+          <h3>LEDGER</h3>
+          <div class="host">plaid · personal</div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Productivity</h2>
+      <div class="grid">
+        <a class="tile" href="https://mail.google.com" target="_blank" rel="noopener">
+          <div class="label"><span>mail</span><span class="status ext">◆ ext</span></div>
+          <h3>Gmail</h3>
+          <div class="host">google</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="tile" href="https://calendar.google.com" target="_blank" rel="noopener">
+          <div class="label"><span>time</span><span class="status ext">◆ ext</span></div>
+          <h3>Calendar</h3>
+          <div class="host">google</div>
+          <div class="arrow">→</div>
+        </a>
+        <a class="tile" href="https://drive.google.com" target="_blank" rel="noopener">
+          <div class="label"><span>files</span><span class="status ext">◆ ext</span></div>
+          <h3>Drive</h3>
+          <div class="host">google</div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>jake althaus · maverick</div>
+    <div class="clock" id="clock">—</div>
+    <div><a href="https://wrought.dev">← wrought.dev</a></div>
+  </footer>
+
+  <script>
+    (function(){
+      var el = document.getElementById("clock");
+      if (!el) return;
+      function tick(){
+        var d = new Date();
+        var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
+        el.textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " · " + d.toDateString().toUpperCase();
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
