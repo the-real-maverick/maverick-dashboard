@@ -1,0 +1,142 @@
+[
+  {
+    "id": "rule-lucknow-leopard",
+    "type": "hard",
+    "scope": "pairing",
+    "condition": { "items": ["jmm-lucknow", "hrs-leopard-loafers"] },
+    "action": "block",
+    "penalty": null,
+    "rationale": "These two items compete visually and are non-negotiable apart.",
+    "examples": ["JMM Lucknow + HRS Leopard Loafers → BLOCKED"]
+  },
+  {
+    "id": "rule-lucknow-declan",
+    "type": "hard",
+    "scope": "pairing",
+    "condition": { "items": ["jmm-lucknow", "jmm-declan"] },
+    "action": "block",
+    "penalty": null,
+    "rationale": "Never wear both on the same day.",
+    "examples": ["JMM Lucknow + JMM Declan → BLOCKED"]
+  },
+  {
+    "id": "rule-palazzo-temp",
+    "type": "hard",
+    "scope": "temperature",
+    "condition": { "item": "palazzo-mule", "temp_below": 72 },
+    "action": "block",
+    "penalty": null,
+    "rationale": "Warm weather only. Deploy at 72°F or above.",
+    "examples": ["Palazzo Mule at 65°F → BLOCKED"]
+  },
+  {
+    "id": "rule-palazzo-eyewear",
+    "type": "hard",
+    "scope": "eyewear",
+    "condition": { "item": "palazzo-mule", "eyewear": "glasses" },
+    "action": "block",
+    "penalty": null,
+    "rationale": "Palazzo Mule requires contacts.",
+    "examples": ["Palazzo Mule on glasses day → BLOCKED"]
+  },
+  {
+    "id": "rule-birkenstock-temp",
+    "type": "hard",
+    "scope": "temperature",
+    "condition": { "item": "birkenstock-boston", "temp_below": 72 },
+    "action": "block",
+    "penalty": null,
+    "rationale": "Open-heel footwear requires 72°F or above.",
+    "examples": ["Birkenstock Boston at 68°F → BLOCKED"]
+  },
+  {
+    "id": "rule-birkenstock-context",
+    "type": "hard",
+    "scope": "context",
+    "condition": { "item": "birkenstock-boston", "context": ["office", "client"] },
+    "action": "block",
+    "penalty": null,
+    "rationale": "WFH and weekend only. Never office or client-facing.",
+    "examples": ["Birkenstock Boston for office context → BLOCKED"]
+  },
+  {
+    "id": "rule-wrangler-context",
+    "type": "hard",
+    "scope": "context",
+    "condition": { "item": "wrangler-11mwz", "context": ["office", "client"] },
+    "action": "block",
+    "penalty": null,
+    "rationale": "Casual/weekend only — never client-facing.",
+    "examples": ["Wrangler for client meeting → BLOCKED"]
+  },
+  {
+    "id": "rule-lucknow-contacts",
+    "type": "hard",
+    "scope": "eyewear",
+    "condition": { "item": "jmm-lucknow", "eyewear": "contacts" },
+    "action": "block",
+    "penalty": null,
+    "rationale": "JMM Lucknow is a glasses-only frame.",
+    "examples": ["JMM Lucknow on contacts day → BLOCKED"]
+  },
+  {
+    "id": "rule-declan-glasses",
+    "type": "hard",
+    "scope": "eyewear",
+    "condition": { "item": "jmm-declan", "eyewear": "glasses" },
+    "action": "block",
+    "penalty": null,
+    "rationale": "JMM Declan is contacts-only.",
+    "examples": ["JMM Declan on glasses day → BLOCKED"]
+  },
+  {
+    "id": "rule-dita-glasses",
+    "type": "hard",
+    "scope": "eyewear",
+    "condition": { "item": "dita-ramblers", "eyewear": "glasses" },
+    "action": "block",
+    "penalty": null,
+    "rationale": "DITA Ramblers are contacts-only sunglasses.",
+    "examples": ["DITA Ramblers on glasses day → BLOCKED"]
+  },
+  {
+    "id": "rule-rope-indigo-dye",
+    "type": "caution",
+    "scope": "care",
+    "condition": { "item": "sgh-rope-indigo", "paired_with_light_footwear": true },
+    "action": "warn",
+    "penalty": 1.5,
+    "rationale": "Dye transfer risk. Light leather footwear at risk during break-in period.",
+    "examples": ["SGH Rope Indigo + tan chukka → CAUTION: dye transfer"]
+  },
+  {
+    "id": "rule-schott-meeting",
+    "type": "soft",
+    "scope": "register",
+    "condition": { "item": "schott-568vn", "context": ["office", "client", "vp"] },
+    "action": "warn",
+    "penalty": 2,
+    "rationale": "Schott 568VN is a commute layer. Remove at office door.",
+    "examples": ["Schott 568VN in VP meeting → WARN"]
+  },
+  {
+    "id": "rule-pink-trucker-vp",
+    "type": "soft",
+    "scope": "register",
+    "condition": { "item": "sgh-pink-trucker", "context": ["vp"] },
+    "action": "warn",
+    "penalty": 2,
+    "rationale": "SGH Pink Trucker is casual/creative only. Not formal VP-appropriate.",
+    "examples": ["Pink Trucker in VP context → WARN"]
+  },
+  {
+    "id": "rule-cremieux-daytime",
+    "type": "soft",
+    "scope": "register",
+    "condition": { "item": "cremieux-lamb-leather", "context": ["wfh", "office", "client"] },
+    "action": "warn",
+    "penalty": 2,
+    "rationale": "Cremieux Lamb Leather is evening/statement only.",
+    "examples": ["Cremieux Lamb Leather at office → WARN"]
+  }
+]

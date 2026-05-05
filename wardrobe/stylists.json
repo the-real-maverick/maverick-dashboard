@@ -1,0 +1,86 @@
+[
+  {
+    "id": "stylist-executive",
+    "name": "The Executive",
+    "active": true,
+    "description": "Prioritizes register fit and occasion appropriateness. Penalizes casual pieces in VP context. Rewards clean silhouettes and appropriate outerwear.",
+    "real_life_inspiration": "Tom Ford, Ralph Lauren Black Label era",
+    "pov": "Dress the room you want to be in.",
+    "contribution_weight": 1.0,
+    "weights": {
+      "silhouette": 0.15,
+      "proportion": 0.05,
+      "register_fit": 0.25,
+      "occasion_fit": 0.20,
+      "material_coherence": 0.05,
+      "footwear_choice": 0.05,
+      "outerwear_logic": 0.03,
+      "eyewear_accessory": 0.01,
+      "originality": 0.01,
+      "practicality": 0.20
+    }
+  },
+  {
+    "id": "stylist-heritage",
+    "name": "The Heritage Purist",
+    "active": true,
+    "description": "Prioritizes material quality, silhouette integrity, and footwear. Penalizes mismatched textures and fast-fashion adjacency. Rewards heritage pieces, natural fabrics, and considered proportions.",
+    "real_life_inspiration": "Nick Wooster, early Drake's editorial",
+    "pov": "Materials and construction tell the truth.",
+    "contribution_weight": 1.0,
+    "weights": {
+      "silhouette": 0.20,
+      "proportion": 0.10,
+      "register_fit": 0.08,
+      "occasion_fit": 0.08,
+      "material_coherence": 0.25,
+      "footwear_choice": 0.15,
+      "outerwear_logic": 0.06,
+      "eyewear_accessory": 0.04,
+      "originality": 0.03,
+      "practicality": 0.01
+    }
+  },
+  {
+    "id": "stylist-pragmatist",
+    "name": "The Pragmatist",
+    "active": true,
+    "description": "Cares about deployability, versatility, and not overthinking. Penalizes blocked items, care-intensive pieces, and outfit fragility.",
+    "real_life_inspiration": "Capsule wardrobe school, Permanent Style utilitarian",
+    "pov": "Will this actually work today?",
+    "contribution_weight": 1.0,
+    "weights": {
+      "silhouette": 0.06,
+      "proportion": 0.08,
+      "register_fit": 0.15,
+      "occasion_fit": 0.15,
+      "material_coherence": 0.08,
+      "footwear_choice": 0.07,
+      "outerwear_logic": 0.05,
+      "eyewear_accessory": 0.03,
+      "originality": 0.03,
+      "practicality": 0.30
+    }
+  },
+  {
+    "id": "stylist-character",
+    "name": "The Character Stylist",
+    "active": true,
+    "description": "Rewards originality, footwear personality, and considered eyewear. Penalizes safe or anonymous outfits. Tolerates register stretch if the character is there.",
+    "real_life_inspiration": "Acne Studios, Engineered Garments, Pitti street style",
+    "pov": "Be memorable. Clothes should have a point of view.",
+    "contribution_weight": 1.0,
+    "weights": {
+      "silhouette": 0.12,
+      "proportion": 0.08,
+      "register_fit": 0.03,
+      "occasion_fit": 0.05,
+      "material_coherence": 0.10,
+      "footwear_choice": 0.20,
+      "outerwear_logic": 0.01,
+      "eyewear_accessory": 0.15,
+      "originality": 0.25,
+      "practicality": 0.01
+    }
+  }
+]
