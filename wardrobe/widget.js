@@ -192,7 +192,14 @@
     const scored = scoreAll(validated, stylists, context);
     const filtered = scored.filter(o => !o.hardBlocked && !o.archived);
     filtered.sort((a, b) => (b.panel_score || 0) - (a.panel_score || 0));
-    return { top: filtered[0] || null, deployableCount: filtered.length };
+    // Daily rotation among top 3: featured outfit cycles through the highest-
+    // scoring deployable picks based on day-of-year. Variety without quality loss.
+    const top3 = filtered.slice(0, 3);
+    const day = new Date();
+    const start = new Date(day.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((day - start) / 86400000);
+    const featured = top3.length > 0 ? top3[dayOfYear % top3.length] : null;
+    return { top: featured, deployableCount: filtered.length };
   }
 
   // ---------------------------------------------------------------------------
