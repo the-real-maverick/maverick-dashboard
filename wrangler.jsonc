@@ -8,6 +8,8 @@
   "name": "maverick-dashboard",
   "compatibility_date": "2026-06-29",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    // Serve wardrobe.html at the clean route /wardrobe (and index.html at /).
+    "html_handling": "auto-trailing-slash"
   }
 }

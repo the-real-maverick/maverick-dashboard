@@ -872,7 +872,7 @@ function renderSplashIfNeeded(){
     (location.protocol==="file:"
       ? '<p>Heads-up: the live folder picker needs a secure context. On <code>file://</code> use the '+
         '<b>Files</b> button (works everywhere), or serve this file locally:<br><code>python3 -m http.server</code> '+
-        'then open <code>http://localhost:8000/wardrobe-os-dashboard-v2.html</code></p>'
+        'then open <code>http://localhost:8000/wardrobe.html</code></p>'
       : '');
   const b=el("button","btn primary"); b.innerHTML='<span class="ico">⌂</span> Connect vault';
   b.onclick=connectViaPicker;
